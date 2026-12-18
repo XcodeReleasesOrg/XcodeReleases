@@ -21,6 +21,12 @@ public struct XcodeReleases: Codable, Sendable {
         self.xcodes = xcodes
     }
     
+    /// Create an ``XcodeReleases`` value from an official JSON source
+    /// - Parameter data: The data from one of the `XcodeReleases.…XcodesJSON` endpoints
+    public init(from data: Data) throws {
+        self = try JSONDecoder().decode(Self.self, from: data)
+    }
+    
     public init(from decoder: Decoder) throws {
         var container = try decoder.unkeyedContainer()
         

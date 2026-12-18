@@ -11,7 +11,7 @@ import Foundation
 import XcodeReleases
 
 let (data, _) = try await URLSession.shared.data(from: XcodeReleases.allXcodesJSON)
-let allReleases = try JSONDecoder().decode(XcodeReleases.self, from: data)
+let allReleases = try XcodeReleases(from: data)
 
 if let latest = allReleases.xcodes.first {
     print("Latest: \(latest.name) \(latest.version.number ?? "?")")
