@@ -9,7 +9,7 @@ public struct XcodeReleases: Codable, Sendable {
     /// The `URL` to retrieve all known publicly-released ``Xcode`` releases
     public static let releasedXcodesJSON: URL = URL(string: "https://xcodereleases.com/api/1/released.json")!
     
-    /// The `URL` to retrieve all current public and beta``Xcode`` releases
+    /// The `URL` to retrieve all current public and beta ``Xcode`` releases
     public static let currentXcodesJSON: URL = URL(string: "https://xcodereleases.com/api/1/current.json")!
     
     /// The list of ``Xcode`` values

@@ -3,6 +3,9 @@ import Foundation
 /// A protocol used to simplify implementing the ``Swift/Codable`` protocols in this package.
 ///
 /// Do not use this protocol in your own code.
+#if swift(>=5.8)
+@_documentation(visibility: internal)
+#endif
 public protocol _StringType: Codable {
     
     var rawValue: String { get }
@@ -39,7 +42,6 @@ extension _StringType where Self: CodingKeyRepresentable {
     }
     
 }
-
 
 private struct _CodingKey: CodingKey {
     let stringValue: String
