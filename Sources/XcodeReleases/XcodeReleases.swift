@@ -1,13 +1,16 @@
 import Foundation
 
 /// A set of ``Xcode`` values
-public struct XcodeReleases: Codable {
+public struct XcodeReleases: Codable, Sendable {
     
     /// The `URL` to retrieve all known ``Xcode`` releases
     public static let allXcodesJSON: URL = URL(string: "https://xcodereleases.com/api/1/all.json")!
     
     /// The `URL` to retrieve all known publicly-released ``Xcode`` releases
     public static let releasedXcodesJSON: URL = URL(string: "https://xcodereleases.com/api/1/released.json")!
+    
+    /// The `URL` to retrieve all current public and beta``Xcode`` releases
+    public static let currentXcodesJSON: URL = URL(string: "https://xcodereleases.com/api/1/current.json")!
     
     /// The list of ``Xcode`` values
     public var xcodes: [Xcode]

@@ -1,7 +1,7 @@
 import Foundation
 
 /// A description of the kind of resource pointed to by a ``Link``.
-public struct LinkKind: Equatable, Hashable {
+public struct LinkKind: Equatable, Hashable, Sendable {
     
     /// A ``LinkKind`` to indicate that a ``Link`` represents a direct download of an Xcode installer.
     public static let xcode = LinkKind(name: .xcode)
@@ -32,7 +32,7 @@ public struct LinkKind: Equatable, Hashable {
 extension LinkKind {
     
     /// The name of a ``LinkKind``.
-    public struct Name: Equatable, Hashable, Codable, _StringType {
+    public struct Name: Equatable, Hashable, Codable, Sendable, _StringType {
         
         /// A name to indicate that a ``Link`` represents a direct download of an Xcode installer.
         public static let xcode = LinkKind.Name(rawValue: "Xcode")

@@ -1,7 +1,7 @@
 import Foundation
 
 /// The name of an Architecture.
-public struct Architecture: Codable, Equatable, Hashable, _StringType {
+public struct Architecture: Codable, Equatable, Hashable, Sendable, _StringType {
     
     /// The underlying raw value of the architecture
     public let rawValue: String

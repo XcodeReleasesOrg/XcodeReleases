@@ -24,3 +24,34 @@ extension _StringType {
     }
     
 }
+
+@available(macOS 12.3, iOS 15.4, watchOS 8.5, tvOS 15.4, *)
+extension _StringType where Self: CodingKeyRepresentable {
+    
+    @available(macOS 12.3, iOS 15.4, watchOS 8.5, tvOS 15.4, *)
+    public var codingKey: any CodingKey {
+        _CodingKey(stringValue: rawValue)
+    }
+    
+    @available(macOS 12.3, iOS 15.4, watchOS 8.5, tvOS 15.4, *)
+    public init?<T>(codingKey: T) where T : CodingKey {
+        self.init(rawValue: codingKey.stringValue)
+    }
+    
+}
+
+
+private struct _CodingKey: CodingKey {
+    let stringValue: String
+    let intValue: Int?
+    
+    init(stringValue: String) {
+        self.stringValue = stringValue
+        self.intValue = Int(stringValue)
+    }
+    
+    init(intValue: Int) {
+        self.stringValue = "\(intValue)"
+        self.intValue = intValue
+    }
+}

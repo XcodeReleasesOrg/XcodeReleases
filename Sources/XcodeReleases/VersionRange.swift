@@ -1,7 +1,7 @@
 import Foundation
 
 /// A value describing a range of supported versions
-public struct VersionRange: Equatable, Hashable, Codable {
+public struct VersionRange: Equatable, Hashable, Codable, Sendable {
     
     /// The minimum version included in this range
     public var minimum: Version

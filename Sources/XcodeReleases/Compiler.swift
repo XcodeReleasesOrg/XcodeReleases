@@ -1,10 +1,10 @@
 import Foundation
 
 /// A compiler that is shipped as part of an ``Xcode`` release.
-public struct Compiler: Codable, Equatable, Hashable {
+public struct Compiler: Codable, Equatable, Hashable, Sendable {
     
     /// The name of a compiler
-    public struct Name: Codable, Equatable, Hashable, _StringType {
+    public struct Name: Codable, Equatable, Hashable, Sendable, _StringType {
         
         /// The underlying raw value of the compiler's name.
         public let rawValue: String

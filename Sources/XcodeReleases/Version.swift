@@ -3,7 +3,7 @@ import Foundation
 /// A version number
 ///
 /// Version numbers are associated with ``Xcode``, ``SDK``, and ``Compiler`` values. A `Version` will always have either a `number` or a `build` or both.
-public struct Version: Codable, Equatable, Hashable {
+public struct Version: Codable, Equatable, Hashable, Sendable {
     
     /// The human-readable version number, such as "12.5.1", "5.9", or "14.0.0"
     public var number: String?

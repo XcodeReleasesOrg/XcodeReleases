@@ -1,7 +1,7 @@
 import Foundation
 
 /// The kind of an ``Xcode`` release.
-public struct ReleaseKind: Equatable, Hashable, Codable {
+public struct ReleaseKind: Equatable, Hashable, Codable, Sendable {
     
     /// The name of the release
     public var name: Name
@@ -35,7 +35,7 @@ public struct ReleaseKind: Equatable, Hashable, Codable {
 extension ReleaseKind {
     
     /// The name of a ``ReleaseKind``
-    public struct Name: Equatable, Hashable, Codable, _StringType {
+    public struct Name: Equatable, Hashable, Codable, Sendable, _StringType {
         
         /// The name of a publicly-released ``ReleaseKind``
         public static let release = Name(rawValue: "release")

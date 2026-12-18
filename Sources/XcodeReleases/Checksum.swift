@@ -1,7 +1,7 @@
 import Foundation
 
 /// The name of a checksum that may be associated with a ``Link``.
-public struct Checksum: Codable, Equatable, Hashable, _StringType {
+public struct Checksum: Codable, Equatable, Hashable, Sendable, _StringType, CodingKeyRepresentable {
     
     /// The `sha1` checksum name.
     public static let sha1 = Checksum(rawValue: "sha1")

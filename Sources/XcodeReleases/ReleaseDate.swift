@@ -3,7 +3,7 @@ import Foundation
 /// A Gregorian date.
 ///
 /// Interpreting this value should always be done using a Gregorian calendar in the `America/Los_Angeles` timezone. If your usage also requires a time of day, use 10:00 AM local time.
-public struct ReleaseDate: Codable, Equatable, Hashable {
+public struct ReleaseDate: Codable, Equatable, Hashable, Sendable {
     
     /// The Gregorian year value of the date
     ///

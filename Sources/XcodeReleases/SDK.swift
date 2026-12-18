@@ -1,7 +1,7 @@
 import Foundation
 
 /// A development SDK shipped as part of an ``Xcode`` release
-public struct SDK: Codable, Equatable, Hashable {
+public struct SDK: Codable, Equatable, Hashable, Sendable {
     
     /// The ``Platform`` supported by this SDK
     public var platform: Platform

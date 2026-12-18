@@ -1,7 +1,7 @@
 import Foundation
 
 /// The name of an Apple platform.
-public struct Platform: Codable, Equatable, Hashable, _StringType {
+public struct Platform: Codable, Equatable, Hashable, Sendable, _StringType {
     
     /// The underlying raw value of the platform's name.
     public let rawValue: String

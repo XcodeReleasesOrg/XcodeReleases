@@ -1,7 +1,7 @@
 import Foundation
 
 /// A released Xcode value
-public struct Xcode: Equatable, Hashable {
+public struct Xcode: Equatable, Hashable, Sendable {
     
     /// The name of the Xcode release
     ///
